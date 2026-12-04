@@ -7,7 +7,8 @@
 # os dados reais entram mais tarde, via ETL (R7). Para usar no Protégé, abrir
 # este ficheiro e juntá-lo à ontologia marketplace.ttl.
 
-<https://example.org/marketplace-exemplos> a owl:Ontology .
+<https://example.org/marketplace-exemplos> a owl:Ontology ;
+    owl:imports <https://example.org/marketplace> .
 
 # Categorias
 :Mercearia a :Category ; :categoryName "Mercearia" .

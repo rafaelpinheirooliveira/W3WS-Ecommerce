@@ -1,0 +1,560 @@
+@prefix : <http://www.semanticweb.org/rafael/ontologies/2026/11/relatorio/inferido#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/rafael/ontologies/2026/11/relatorio/inferido> .
+
+<http://www.semanticweb.org/rafael/ontologies/2026/11/relatorio/inferido> rdf:type owl:Ontology ;
+                                                                           <http://purl.org/dc/terms/title> "Marketplace com vários fornecedores"@pt ,
+                                                                                                            "Ontologia de domínio para integrar catálogos heterogéneos de fornecedores: distingue o produto (o que é) da oferta (o que cada fornecedor vende, a que preço e com que stock)."@pt ;
+                                                                           owl:versionInfo "0.1 - entrega intermédia" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://example.org/marketplace#forOffer
+<https://example.org/marketplace#forOffer> rdf:type owl:ObjectProperty ,
+                                                    owl:FunctionalProperty ;
+                                           rdfs:domain <https://example.org/marketplace#OrderLine> ;
+                                           rdfs:range <https://example.org/marketplace#Offer> ;
+                                           rdfs:comment "A oferta que uma linha de encomenda compra."@pt ;
+                                           rdfs:label "for offer"@en ,
+                                                      "sobre a oferta"@pt .
+
+
+###  https://example.org/marketplace#forProduct
+<https://example.org/marketplace#forProduct> rdf:type owl:ObjectProperty ;
+                                             owl:inverseOf <https://example.org/marketplace#hasOffer> ;
+                                             rdf:type owl:FunctionalProperty ;
+                                             rdfs:domain <https://example.org/marketplace#Offer> ;
+                                             rdfs:range <https://example.org/marketplace#Product> ;
+                                             rdfs:comment "Liga uma oferta ao produto que vende."@pt ;
+                                             rdfs:label "for product"@en ,
+                                                        "é oferta de"@pt .
+
+
+###  https://example.org/marketplace#hasOffer
+<https://example.org/marketplace#hasOffer> rdf:type owl:ObjectProperty ;
+                                           rdfs:comment "Inversa de forProduct: as ofertas que existem para um produto. Base da pergunta 'qual é a oferta mais barata deste produto?'."@pt ;
+                                           rdfs:label "has offer"@en ,
+                                                      "tem oferta"@pt .
+
+
+###  https://example.org/marketplace#hasOrderLine
+<https://example.org/marketplace#hasOrderLine> rdf:type owl:ObjectProperty ;
+                                               owl:inverseOf <https://example.org/marketplace#orderLineOf> ;
+                                               rdfs:domain <https://example.org/marketplace#Order> ;
+                                               rdfs:range <https://example.org/marketplace#OrderLine> ;
+                                               rdfs:label "has order line"@en ,
+                                                          "tem linha"@pt .
+
+
+###  https://example.org/marketplace#hasQuantity
+<https://example.org/marketplace#hasQuantity> rdf:type owl:ObjectProperty ;
+                                              rdfs:domain <https://example.org/marketplace#Product> ;
+                                              rdfs:range <https://example.org/marketplace#QuantityValue> ;
+                                              rdfs:comment "Quantidade do produto (conteúdo da embalagem)."@pt ;
+                                              rdfs:label "has quantity"@en ,
+                                                         "tem quantidade"@pt .
+
+
+###  https://example.org/marketplace#hasUnit
+<https://example.org/marketplace#hasUnit> rdf:type owl:ObjectProperty ,
+                                                   owl:FunctionalProperty ;
+                                          rdfs:domain <https://example.org/marketplace#QuantityValue> ;
+                                          rdfs:range <https://example.org/marketplace#UnitOfMeasurement> ;
+                                          rdfs:label "has unit"@en ,
+                                                     "tem unidade"@pt .
+
+
+###  https://example.org/marketplace#inCategory
+<https://example.org/marketplace#inCategory> rdf:type owl:ObjectProperty ,
+                                                      owl:AsymmetricProperty ,
+                                                      owl:IrreflexiveProperty ;
+                                             rdfs:domain <https://example.org/marketplace#Product> ;
+                                             rdfs:range <https://example.org/marketplace#Category> ;
+                                             owl:propertyChainAxiom ( <https://example.org/marketplace#inCategory>
+                                                                      <https://example.org/marketplace#subCategoryOf>
+                                                                    ) ;
+                                             rdfs:comment "Categoria de um produto. Por encadeamento com subCategoryOf, um produto de Leite fica também em Laticínios."@pt ;
+                                             rdfs:label "in category"@en ,
+                                                        "pertence à categoria"@pt .
+
+
+###  https://example.org/marketplace#offeredBy
+<https://example.org/marketplace#offeredBy> rdf:type owl:ObjectProperty ,
+                                                     owl:FunctionalProperty ;
+                                            rdfs:domain <https://example.org/marketplace#Offer> ;
+                                            rdfs:range <https://example.org/marketplace#Supplier> ;
+                                            rdfs:comment "Liga uma oferta ao fornecedor que a faz."@pt ;
+                                            rdfs:label "oferecida por"@pt ,
+                                                       "offered by"@en .
+
+
+###  https://example.org/marketplace#orderLineOf
+<https://example.org/marketplace#orderLineOf> rdf:type owl:ObjectProperty ,
+                                                       owl:FunctionalProperty ;
+                                              rdfs:domain <https://example.org/marketplace#OrderLine> ;
+                                              rdfs:range <https://example.org/marketplace#Order> ;
+                                              rdfs:label "linha de"@pt ,
+                                                         "order line of"@en .
+
+
+###  https://example.org/marketplace#ratesSupplier
+<https://example.org/marketplace#ratesSupplier> rdf:type owl:ObjectProperty ,
+                                                         owl:FunctionalProperty ;
+                                                rdfs:domain <https://example.org/marketplace#SupplierRating> ;
+                                                rdfs:range <https://example.org/marketplace#Supplier> ;
+                                                rdfs:label "avalia o fornecedor"@pt ,
+                                                           "rates supplier"@en .
+
+
+###  https://example.org/marketplace#subCategoryOf
+<https://example.org/marketplace#subCategoryOf> rdf:type owl:ObjectProperty ,
+                                                         owl:TransitiveProperty ;
+                                                rdfs:domain <https://example.org/marketplace#Category> ;
+                                                rdfs:range <https://example.org/marketplace#Category> ;
+                                                rdfs:comment "Hierarquia de categorias. É transitiva: Leite, subcategoria de Laticínios, subcategoria de Mercearia, é também subcategoria de Mercearia."@pt ;
+                                                rdfs:label "sub-category of"@en ,
+                                                           "subcategoria de"@pt .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://example.org/marketplace#brand
+<https://example.org/marketplace#brand> rdf:type owl:DatatypeProperty ;
+                                        rdfs:domain <https://example.org/marketplace#Product> ;
+                                        rdfs:range xsd:string ;
+                                        rdfs:label "brand"@en ,
+                                                   "marca"@pt .
+
+
+###  https://example.org/marketplace#categoryCode
+<https://example.org/marketplace#categoryCode> rdf:type owl:DatatypeProperty ;
+                                               rdfs:domain <https://example.org/marketplace#Category> ;
+                                               rdfs:range xsd:string ;
+                                               rdfs:comment "Código da categoria no sistema de origem (por exemplo DAI-02 no fornecedor B ou o código da Nomenclatura Combinada)."@pt ;
+                                               rdfs:label "category code"@en ,
+                                                          "código da categoria"@pt .
+
+
+###  https://example.org/marketplace#categoryName
+<https://example.org/marketplace#categoryName> rdf:type owl:DatatypeProperty ;
+                                               rdfs:domain <https://example.org/marketplace#Category> ;
+                                               rdfs:range xsd:string ;
+                                               rdfs:label "category name"@en ,
+                                                          "nome da categoria"@pt .
+
+
+###  https://example.org/marketplace#conversionFactorToBase
+<https://example.org/marketplace#conversionFactorToBase> rdf:type owl:DatatypeProperty ;
+                                                         rdfs:domain <https://example.org/marketplace#UnitOfMeasurement> ;
+                                                         rdfs:range xsd:decimal ;
+                                                         rdfs:comment "Quantas unidades base (g ou ml) correspondem a uma unidade. Por exemplo, 1000 para o litro."@pt ;
+                                                         rdfs:label "conversion factor to base unit"@en ,
+                                                                    "fator de conversão para a unidade base"@pt .
+
+
+###  https://example.org/marketplace#gtin
+<https://example.org/marketplace#gtin> rdf:type owl:DatatypeProperty ,
+                                                owl:FunctionalProperty ;
+                                       rdfs:domain <https://example.org/marketplace#Product> ;
+                                       rdfs:range xsd:string ;
+                                       rdfs:comment "Código de barras do produto. Pode faltar (alguns fornecedores não o fornecem), por isso a restrição é no máximo 1 e não exatamente 1."@pt ;
+                                       rdfs:label "GTIN"@en ,
+                                                  "GTIN/EAN"@pt .
+
+
+###  https://example.org/marketplace#numericValue
+<https://example.org/marketplace#numericValue> rdf:type owl:DatatypeProperty ,
+                                                        owl:FunctionalProperty ;
+                                               rdfs:domain <https://example.org/marketplace#QuantityValue> ;
+                                               rdfs:range xsd:decimal ;
+                                               rdfs:label "numeric value"@en ,
+                                                          "valor numérico"@pt .
+
+
+###  https://example.org/marketplace#orderDate
+<https://example.org/marketplace#orderDate> rdf:type owl:DatatypeProperty ;
+                                            rdfs:domain <https://example.org/marketplace#Order> ;
+                                            rdfs:range xsd:dateTime ;
+                                            rdfs:label "data da encomenda"@pt ,
+                                                       "order date"@en .
+
+
+###  https://example.org/marketplace#priceExclVat
+<https://example.org/marketplace#priceExclVat> rdf:type owl:DatatypeProperty ,
+                                                        owl:FunctionalProperty ;
+                                               rdfs:domain <https://example.org/marketplace#Offer> ;
+                                               rdfs:range xsd:decimal ;
+                                               rdfs:comment "Preço canónico, sem IVA. O fornecedor A publica com IVA e o B sem, por isso o ETL normaliza tudo para esta forma."@pt ;
+                                               rdfs:label "preço sem IVA"@pt ,
+                                                          "price excluding VAT"@en .
+
+
+###  https://example.org/marketplace#productName
+<https://example.org/marketplace#productName> rdf:type owl:DatatypeProperty ;
+                                              rdfs:domain <https://example.org/marketplace#Product> ;
+                                              rdfs:range xsd:string ;
+                                              rdfs:label "nome do produto"@pt ,
+                                                         "product name"@en .
+
+
+###  https://example.org/marketplace#quantityOrdered
+<https://example.org/marketplace#quantityOrdered> rdf:type owl:DatatypeProperty ,
+                                                           owl:FunctionalProperty ;
+                                                  rdfs:domain <https://example.org/marketplace#OrderLine> ;
+                                                  rdfs:range xsd:positiveInteger ;
+                                                  rdfs:label "quantidade encomendada"@pt ,
+                                                             "quantity ordered"@en .
+
+
+###  https://example.org/marketplace#ratingScore
+<https://example.org/marketplace#ratingScore> rdf:type owl:DatatypeProperty ,
+                                                       owl:FunctionalProperty ;
+                                              rdfs:domain <https://example.org/marketplace#SupplierRating> ;
+                                              rdfs:range [ rdf:type rdfs:Datatype ;
+                                                           owl:onDatatype xsd:integer ;
+                                                           owl:withRestrictions ( [ xsd:minInclusive 1
+                                                                                  ]
+                                                                                  [ xsd:maxInclusive 5
+                                                                                  ]
+                                                                                )
+                                                         ] ;
+                                              rdfs:comment "Pontuação de 1 a 5."@pt ;
+                                              rdfs:label "pontuação"@pt ,
+                                                         "rating score"@en .
+
+
+###  https://example.org/marketplace#stockLevel
+<https://example.org/marketplace#stockLevel> rdf:type owl:DatatypeProperty ;
+                                             rdfs:domain <https://example.org/marketplace#Offer> ;
+                                             rdfs:range xsd:nonNegativeInteger ;
+                                             rdfs:label "stock"@pt ,
+                                                        "stock level"@en .
+
+
+###  https://example.org/marketplace#supplierName
+<https://example.org/marketplace#supplierName> rdf:type owl:DatatypeProperty ;
+                                               rdfs:domain <https://example.org/marketplace#Supplier> ;
+                                               rdfs:range xsd:string ;
+                                               rdfs:label "nome do fornecedor"@pt ,
+                                                          "supplier name"@en .
+
+
+###  https://example.org/marketplace#supplierRef
+<https://example.org/marketplace#supplierRef> rdf:type owl:DatatypeProperty ;
+                                              rdfs:domain <https://example.org/marketplace#Offer> ;
+                                              rdfs:range xsd:string ;
+                                              rdfs:comment "Identificador interno da oferta no catálogo do fornecedor (ref_interna no CSV, id no XML)."@pt ;
+                                              rdfs:label "referência do fornecedor"@pt ,
+                                                         "supplier reference"@en .
+
+
+###  https://example.org/marketplace#unitSymbol
+<https://example.org/marketplace#unitSymbol> rdf:type owl:DatatypeProperty ;
+                                             rdfs:domain <https://example.org/marketplace#UnitOfMeasurement> ;
+                                             rdfs:range xsd:string ;
+                                             rdfs:label "símbolo da unidade"@pt ,
+                                                        "unit symbol"@en .
+
+
+###  https://example.org/marketplace#vatRate
+<https://example.org/marketplace#vatRate> rdf:type owl:DatatypeProperty ;
+                                          rdfs:domain <https://example.org/marketplace#Offer> ;
+                                          rdfs:range xsd:decimal ;
+                                          rdfs:comment "Taxa de IVA em percentagem."@pt ;
+                                          rdfs:label "VAT rate"@en ,
+                                                     "taxa de IVA"@pt .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  https://example.org/marketplace#AvailableOffer
+<https://example.org/marketplace#AvailableOffer> rdf:type owl:Class ;
+                                                 owl:equivalentClass [ owl:intersectionOf ( <https://example.org/marketplace#Offer>
+                                                                                            [ rdf:type owl:Restriction ;
+                                                                                              owl:onProperty <https://example.org/marketplace#stockLevel> ;
+                                                                                              owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                                   owl:onDatatype xsd:nonNegativeInteger ;
+                                                                                                                   owl:withRestrictions ( [ xsd:minInclusive "1"^^xsd:nonNegativeInteger
+                                                                                                                                          ]
+                                                                                                                                        )
+                                                                                                                 ]
+                                                                                            ]
+                                                                                          ) ;
+                                                                       rdf:type owl:Class
+                                                                     ] ;
+                                                 rdfs:subClassOf <https://example.org/marketplace#Offer> ;
+                                                 rdfs:comment "Classe definida: oferta com stock maior ou igual a 1. Não se atribui à mão, o reasoner infere-a a partir do stock."@pt ;
+                                                 rdfs:label "Available offer"@en ,
+                                                            "Oferta disponível"@pt .
+
+
+###  https://example.org/marketplace#Category
+<https://example.org/marketplace#Category> rdf:type owl:Class ;
+                                           rdfs:comment "Categoria de produtos, com hierarquia (Leite é subcategoria de Laticínios). É a classe onde se alinham as categorias de cada fornecedor e a Nomenclatura Combinada."@pt ;
+                                           rdfs:label "Categoria"@pt ,
+                                                      "Category"@en .
+
+
+###  https://example.org/marketplace#MassUnit
+<https://example.org/marketplace#MassUnit> rdf:type owl:Class ;
+                                           rdfs:subClassOf <https://example.org/marketplace#UnitOfMeasurement> ;
+                                           owl:disjointWith <https://example.org/marketplace#VolumeUnit> ;
+                                           rdfs:comment "Unidade de massa. A unidade base é o grama."@pt ;
+                                           rdfs:label "Mass unit"@en ,
+                                                      "Unidade de massa"@pt .
+
+
+###  https://example.org/marketplace#Offer
+<https://example.org/marketplace#Offer> rdf:type owl:Class ;
+                                        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                          owl:onProperty <https://example.org/marketplace#forProduct> ;
+                                                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                          owl:onClass <https://example.org/marketplace#Product>
+                                                        ] ,
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty <https://example.org/marketplace#offeredBy> ;
+                                                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                          owl:onClass <https://example.org/marketplace#Supplier>
+                                                        ] ,
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty <https://example.org/marketplace#priceExclVat> ;
+                                                          owl:cardinality "1"^^xsd:nonNegativeInteger
+                                                        ] ;
+                                        rdfs:comment "O que um fornecedor vende: um produto, a um preço (sem IVA), com uma taxa de IVA e um nível de stock. Cada oferta pertence a exatamente um fornecedor e refere exatamente um produto."@pt ;
+                                        rdfs:label "Oferta"@pt ,
+                                                   "Offer"@en ;
+                                        rdfs:seeAlso <https://schema.org/Offer> .
+
+
+###  https://example.org/marketplace#Order
+<https://example.org/marketplace#Order> rdf:type owl:Class ;
+                                        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                          owl:onProperty <https://example.org/marketplace#hasOrderLine> ;
+                                                          owl:someValuesFrom <https://example.org/marketplace#OrderLine>
+                                                        ] ;
+                                        rdfs:comment "Encomenda feita por um comprador, composta por uma ou mais linhas."@pt ;
+                                        rdfs:label "Encomenda"@pt ,
+                                                   "Order"@en .
+
+
+###  https://example.org/marketplace#OrderLine
+<https://example.org/marketplace#OrderLine> rdf:type owl:Class ;
+                                            rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                              owl:onProperty <https://example.org/marketplace#forOffer> ;
+                                                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                              owl:onClass <https://example.org/marketplace#Offer>
+                                                            ] ,
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty <https://example.org/marketplace#quantityOrdered> ;
+                                                              owl:cardinality "1"^^xsd:nonNegativeInteger
+                                                            ] ;
+                                            rdfs:comment "Uma linha de uma encomenda: uma oferta concreta e a quantidade pedida."@pt ;
+                                            rdfs:label "Linha de encomenda"@pt ,
+                                                       "Order line"@en .
+
+
+###  https://example.org/marketplace#Product
+<https://example.org/marketplace#Product> rdf:type owl:Class ;
+                                          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                            owl:onProperty <https://example.org/marketplace#hasQuantity> ;
+                                                            owl:someValuesFrom <https://example.org/marketplace#QuantityValue>
+                                                          ] ,
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty <https://example.org/marketplace#inCategory> ;
+                                                            owl:someValuesFrom <https://example.org/marketplace#Category>
+                                                          ] ,
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty <https://example.org/marketplace#gtin> ;
+                                                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                                          ] ;
+                                          rdfs:comment "Produto em abstrato, independente de quem o vende. Identificado, quando existe, pelo GTIN/EAN. É o que permite dizer que duas ofertas de fornecedores diferentes são sobre o mesmo produto."@pt ;
+                                          rdfs:label "Product"@en ,
+                                                     "Produto"@pt ;
+                                          rdfs:seeAlso <https://schema.org/Product> .
+
+
+###  https://example.org/marketplace#QuantityValue
+<https://example.org/marketplace#QuantityValue> rdf:type owl:Class ;
+                                                rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty <https://example.org/marketplace#hasUnit> ;
+                                                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                  owl:onClass <https://example.org/marketplace#UnitOfMeasurement>
+                                                                ] ,
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty <https://example.org/marketplace#numericValue> ;
+                                                                  owl:cardinality "1"^^xsd:nonNegativeInteger
+                                                                ] ;
+                                                rdfs:comment "Um valor numérico acompanhado da sua unidade (por exemplo, 1000 ML). Torna explícita a conversão que cada fornecedor faz de forma diferente."@pt ;
+                                                rdfs:label "Quantity value"@en ,
+                                                           "Valor de quantidade"@pt ;
+                                                rdfs:seeAlso <https://schema.org/QuantitativeValue> .
+
+
+###  https://example.org/marketplace#Supplier
+<https://example.org/marketplace#Supplier> rdf:type owl:Class ;
+                                           rdfs:comment "Entidade independente que publica um catálogo e vende produtos através do marketplace."@pt ;
+                                           rdfs:label "Fornecedor"@pt ,
+                                                      "Supplier"@en ;
+                                           rdfs:seeAlso <https://schema.org/Organization> .
+
+
+###  https://example.org/marketplace#SupplierRating
+<https://example.org/marketplace#SupplierRating> rdf:type owl:Class ;
+                                                 rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty <https://example.org/marketplace#ratesSupplier> ;
+                                                                   owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                   owl:onClass <https://example.org/marketplace#Supplier>
+                                                                 ] ,
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty <https://example.org/marketplace#ratingScore> ;
+                                                                   owl:cardinality "1"^^xsd:nonNegativeInteger
+                                                                 ] ;
+                                                 rdfs:comment "Avaliação (1 a 5) atribuída a um fornecedor. É o registo que o componente Web 3.0 grava num smart contract."@pt ;
+                                                 rdfs:label "Avaliação de fornecedor"@pt ,
+                                                            "Supplier rating"@en .
+
+
+###  https://example.org/marketplace#UnitOfMeasurement
+<https://example.org/marketplace#UnitOfMeasurement> rdf:type owl:Class ;
+                                                    rdfs:comment "Unidade em que se exprime uma quantidade (g, kg, ml, l). Cada unidade tem um fator de conversão para a unidade base da sua grandeza."@pt ;
+                                                    rdfs:label "Unidade de medida"@pt ,
+                                                               "Unit of measurement"@en .
+
+
+###  https://example.org/marketplace#VolumeUnit
+<https://example.org/marketplace#VolumeUnit> rdf:type owl:Class ;
+                                             rdfs:subClassOf <https://example.org/marketplace#UnitOfMeasurement> ;
+                                             rdfs:comment "Unidade de volume. A unidade base é o mililitro."@pt ;
+                                             rdfs:label "Unidade de volume"@pt ,
+                                                        "Volume unit"@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://example.org/marketplace#FornecedorA
+<https://example.org/marketplace#FornecedorA> rdf:type owl:NamedIndividual ,
+                                                       <https://example.org/marketplace#Supplier> ;
+                                              <https://example.org/marketplace#supplierName> "Fornecedor A" .
+
+
+###  https://example.org/marketplace#FornecedorB
+<https://example.org/marketplace#FornecedorB> rdf:type owl:NamedIndividual ,
+                                                       <https://example.org/marketplace#Supplier> ;
+                                              <https://example.org/marketplace#supplierName> "Fornecedor B" .
+
+
+###  https://example.org/marketplace#Laticinios
+<https://example.org/marketplace#Laticinios> rdf:type owl:NamedIndividual ,
+                                                      <https://example.org/marketplace#Category> ;
+                                             <https://example.org/marketplace#subCategoryOf> <https://example.org/marketplace#Mercearia> ;
+                                             <https://example.org/marketplace#categoryName> "Laticínios" .
+
+
+###  https://example.org/marketplace#Leite
+<https://example.org/marketplace#Leite> rdf:type owl:NamedIndividual ,
+                                                 <https://example.org/marketplace#Category> ;
+                                        <https://example.org/marketplace#subCategoryOf> <https://example.org/marketplace#Laticinios> ;
+                                        <https://example.org/marketplace#categoryName> "Leite" .
+
+
+###  https://example.org/marketplace#LeiteUhtMeioGordo
+<https://example.org/marketplace#LeiteUhtMeioGordo> rdf:type owl:NamedIndividual ,
+                                                             <https://example.org/marketplace#Product> ;
+                                                    <https://example.org/marketplace#hasQuantity> <https://example.org/marketplace#Qtd1000ml> ;
+                                                    <https://example.org/marketplace#inCategory> <https://example.org/marketplace#Leite> ;
+                                                    <https://example.org/marketplace#brand> "Mimosa" ;
+                                                    <https://example.org/marketplace#gtin> "5601234567890" ;
+                                                    <https://example.org/marketplace#productName> "Leite UHT meio-gordo" .
+
+
+###  https://example.org/marketplace#Litro
+<https://example.org/marketplace#Litro> rdf:type owl:NamedIndividual ,
+                                                 <https://example.org/marketplace#UnitOfMeasurement> ,
+                                                 <https://example.org/marketplace#VolumeUnit> ;
+                                        <https://example.org/marketplace#conversionFactorToBase> 1000 ;
+                                        <https://example.org/marketplace#unitSymbol> "L" .
+
+
+###  https://example.org/marketplace#Mercearia
+<https://example.org/marketplace#Mercearia> rdf:type owl:NamedIndividual ,
+                                                     <https://example.org/marketplace#Category> ;
+                                            <https://example.org/marketplace#categoryName> "Mercearia" .
+
+
+###  https://example.org/marketplace#Mililitro
+<https://example.org/marketplace#Mililitro> rdf:type owl:NamedIndividual ,
+                                                     <https://example.org/marketplace#UnitOfMeasurement> ,
+                                                     <https://example.org/marketplace#VolumeUnit> ;
+                                            <https://example.org/marketplace#conversionFactorToBase> 1 ;
+                                            <https://example.org/marketplace#unitSymbol> "ML" .
+
+
+###  https://example.org/marketplace#OfertaA
+<https://example.org/marketplace#OfertaA> rdf:type owl:NamedIndividual ,
+                                                   <https://example.org/marketplace#AvailableOffer> ,
+                                                   <https://example.org/marketplace#Offer> ;
+                                          <https://example.org/marketplace#forProduct> <https://example.org/marketplace#LeiteUhtMeioGordo> ;
+                                          <https://example.org/marketplace#offeredBy> <https://example.org/marketplace#FornecedorA> ;
+                                          <https://example.org/marketplace#priceExclVat> 0.84 ;
+                                          <https://example.org/marketplace#stockLevel> 240 ;
+                                          <https://example.org/marketplace#supplierRef> "A-00001" ;
+                                          <https://example.org/marketplace#vatRate> 6 .
+
+
+###  https://example.org/marketplace#OfertaB
+<https://example.org/marketplace#OfertaB> rdf:type owl:NamedIndividual ,
+                                                   <https://example.org/marketplace#Offer> ;
+                                          <https://example.org/marketplace#forProduct> <https://example.org/marketplace#LeiteUhtMeioGordo> ;
+                                          <https://example.org/marketplace#offeredBy> <https://example.org/marketplace#FornecedorB> ;
+                                          <https://example.org/marketplace#priceExclVat> 0.86 ;
+                                          <https://example.org/marketplace#stockLevel> 0 ;
+                                          <https://example.org/marketplace#supplierRef> "B-7001" ;
+                                          <https://example.org/marketplace#vatRate> 6 .
+
+
+###  https://example.org/marketplace#Qtd1000ml
+<https://example.org/marketplace#Qtd1000ml> rdf:type owl:NamedIndividual ,
+                                                     <https://example.org/marketplace#QuantityValue> ;
+                                            <https://example.org/marketplace#hasUnit> <https://example.org/marketplace#Mililitro> ;
+                                            <https://example.org/marketplace#numericValue> 1000 .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <https://example.org/marketplace#Category>
+                <https://example.org/marketplace#Offer>
+                <https://example.org/marketplace#Order>
+                <https://example.org/marketplace#OrderLine>
+                <https://example.org/marketplace#Product>
+                <https://example.org/marketplace#QuantityValue>
+                <https://example.org/marketplace#Supplier>
+                <https://example.org/marketplace#SupplierRating>
+                <https://example.org/marketplace#UnitOfMeasurement>
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

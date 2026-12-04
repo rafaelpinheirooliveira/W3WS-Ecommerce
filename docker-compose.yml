@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ingestion
+      POSTGRES_USER: ingestion
+      # palavra-passe de demonstração; para outra, definir POSTGRES_PASSWORD no .env
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-demo_password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # sem "ports": a base de dados só é acessível pelos outros serviços desta rede, não pelo anfitrião
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ingestion -d ingestion"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  ingestion:
+    build: ./services/ingestion
+    environment:
+      PORT: "8081"
+      DATA_DIR: /data
+      DATABASE_URL: postgres://ingestion:${POSTGRES_PASSWORD:-demo_password}@postgres:5432/ingestion?sslmode=disable
+    volumes:
+      # só os dois catálogos, em modo leitura: o serviço nunca vê o gabarito.csv
+      - ./dados/fornecedor_a.csv:/data/fornecedor_a.csv:ro
+      - ./dados/fornecedor_b.xml:/data/fornecedor_b.xml:ro
+    ports:
+      - "${INGESTION_PORT:-8081}:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  
+  gateway:
+    build: ./services/gateway
+    depends_on:
+      ingestion:
+        condition: service_healthy
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
+      INGESTION_URL: http://ingestion:8081
+    ports:
+      - "${GATEWAY_PORT:-8080}:8080"
+
+volumes:
+  pgdata:

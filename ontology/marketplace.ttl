@@ -1,0 +1,254 @@
+@prefix :        <https://example.org/marketplace#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema:  <https://schema.org/> .
+
+# ============================================================================
+# Ontologia do marketplace com vários fornecedores (WSW3 2026/27)
+# Versão 0.1: hierarquia de classes, propriedades principais e restrições.
+# A IRI https://example.org/... é um placeholder: troquem por uma vossa.
+# ============================================================================
+
+<https://example.org/marketplace> a owl:Ontology ;
+    dcterms:title "Marketplace com vários fornecedores"@pt ;
+    rdfs:comment "Ontologia de domínio para integrar catálogos heterogéneos de fornecedores: distingue o produto (o que é) da oferta (o que cada fornecedor vende, a que preço e com que stock)."@pt ;
+    owl:versionInfo "0.1 - entrega intermédia" .
+
+dcterms:title a owl:AnnotationProperty .
+
+# ----------------------------------------------------------------------------
+# CLASSES
+# ----------------------------------------------------------------------------
+
+:Product a owl:Class ;
+    rdfs:label "Product"@en, "Produto"@pt ;
+    rdfs:comment "Produto em abstrato, independente de quem o vende. Identificado, quando existe, pelo GTIN/EAN. É o que permite dizer que duas ofertas de fornecedores diferentes são sobre o mesmo produto."@pt ;
+    rdfs:seeAlso schema:Product ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :inCategory ; owl:someValuesFrom :Category ] ,
+        [ a owl:Restriction ; owl:onProperty :hasQuantity ; owl:someValuesFrom :QuantityValue ] ,
+        [ a owl:Restriction ; owl:onProperty :gtin ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] .
+
+:Offer a owl:Class ;
+    rdfs:label "Offer"@en, "Oferta"@pt ;
+    rdfs:comment "O que um fornecedor vende: um produto, a um preço (sem IVA), com uma taxa de IVA e um nível de stock. Cada oferta pertence a exatamente um fornecedor e refere exatamente um produto."@pt ;
+    rdfs:seeAlso schema:Offer ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :forProduct ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :Product ] ,
+        [ a owl:Restriction ; owl:onProperty :offeredBy ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :Supplier ] ,
+        [ a owl:Restriction ; owl:onProperty :priceExclVat ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+:AvailableOffer a owl:Class ;
+    rdfs:label "Available offer"@en, "Oferta disponível"@pt ;
+    rdfs:comment "Classe definida: oferta com stock maior ou igual a 1. Não se atribui à mão, o reasoner infere-a a partir do stock."@pt ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Offer
+            [ a owl:Restriction ;
+              owl:onProperty :stockLevel ;
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:nonNegativeInteger ;
+                  owl:withRestrictions ( [ xsd:minInclusive "1"^^xsd:nonNegativeInteger ] )
+              ] ]
+        )
+    ] .
+
+:Supplier a owl:Class ;
+    rdfs:label "Supplier"@en, "Fornecedor"@pt ;
+    rdfs:comment "Entidade independente que publica um catálogo e vende produtos através do marketplace."@pt ;
+    rdfs:seeAlso schema:Organization .
+
+:Category a owl:Class ;
+    rdfs:label "Category"@en, "Categoria"@pt ;
+    rdfs:comment "Categoria de produtos, com hierarquia (Leite é subcategoria de Laticínios). É a classe onde se alinham as categorias de cada fornecedor e a Nomenclatura Combinada."@pt .
+
+:UnitOfMeasurement a owl:Class ;
+    rdfs:label "Unit of measurement"@en, "Unidade de medida"@pt ;
+    rdfs:comment "Unidade em que se exprime uma quantidade (g, kg, ml, l). Cada unidade tem um fator de conversão para a unidade base da sua grandeza."@pt .
+
+:MassUnit a owl:Class ;
+    rdfs:subClassOf :UnitOfMeasurement ;
+    rdfs:label "Mass unit"@en, "Unidade de massa"@pt ;
+    rdfs:comment "Unidade de massa. A unidade base é o grama."@pt .
+
+:VolumeUnit a owl:Class ;
+    rdfs:subClassOf :UnitOfMeasurement ;
+    rdfs:label "Volume unit"@en, "Unidade de volume"@pt ;
+    rdfs:comment "Unidade de volume. A unidade base é o mililitro."@pt .
+
+:QuantityValue a owl:Class ;
+    rdfs:label "Quantity value"@en, "Valor de quantidade"@pt ;
+    rdfs:comment "Um valor numérico acompanhado da sua unidade (por exemplo, 1000 ML). Torna explícita a conversão que cada fornecedor faz de forma diferente."@pt ;
+    rdfs:seeAlso schema:QuantitativeValue ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :numericValue ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty :hasUnit ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :UnitOfMeasurement ] .
+
+:Order a owl:Class ;
+    rdfs:label "Order"@en, "Encomenda"@pt ;
+    rdfs:comment "Encomenda feita por um comprador, composta por uma ou mais linhas."@pt ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :hasOrderLine ; owl:someValuesFrom :OrderLine ] .
+
+:OrderLine a owl:Class ;
+    rdfs:label "Order line"@en, "Linha de encomenda"@pt ;
+    rdfs:comment "Uma linha de uma encomenda: uma oferta concreta e a quantidade pedida."@pt ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :forOffer ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :Offer ] ,
+        [ a owl:Restriction ; owl:onProperty :quantityOrdered ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+:SupplierRating a owl:Class ;
+    rdfs:label "Supplier rating"@en, "Avaliação de fornecedor"@pt ;
+    rdfs:comment "Avaliação (1 a 5) atribuída a um fornecedor. É o registo que o componente Web 3.0 grava num smart contract."@pt ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :ratesSupplier ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :Supplier ] ,
+        [ a owl:Restriction ; owl:onProperty :ratingScore ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+# Disjunções: o reasoner usa-as para detetar erros de classificação
+:MassUnit owl:disjointWith :VolumeUnit .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( :Product :Offer :Supplier :Category :UnitOfMeasurement
+                 :QuantityValue :Order :OrderLine :SupplierRating ) .
+
+# ----------------------------------------------------------------------------
+# PROPRIEDADES DE OBJETO
+# ----------------------------------------------------------------------------
+
+:forProduct a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "for product"@en, "é oferta de"@pt ;
+    rdfs:comment "Liga uma oferta ao produto que vende."@pt ;
+    rdfs:domain :Offer ; rdfs:range :Product .
+
+:hasOffer a owl:ObjectProperty ;
+    rdfs:label "has offer"@en, "tem oferta"@pt ;
+    rdfs:comment "Inversa de forProduct: as ofertas que existem para um produto. Base da pergunta 'qual é a oferta mais barata deste produto?'."@pt ;
+    owl:inverseOf :forProduct .
+
+:offeredBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "offered by"@en, "oferecida por"@pt ;
+    rdfs:comment "Liga uma oferta ao fornecedor que a faz."@pt ;
+    rdfs:domain :Offer ; rdfs:range :Supplier .
+
+:inCategory a owl:ObjectProperty ;
+    rdfs:label "in category"@en, "pertence à categoria"@pt ;
+    rdfs:comment "Categoria de um produto. Por encadeamento com subCategoryOf, um produto de Leite fica também em Laticínios."@pt ;
+    rdfs:domain :Product ; rdfs:range :Category ;
+    owl:propertyChainAxiom ( :inCategory :subCategoryOf ) .
+
+:subCategoryOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "sub-category of"@en, "subcategoria de"@pt ;
+    rdfs:comment "Hierarquia de categorias. É transitiva: Leite, subcategoria de Laticínios, subcategoria de Mercearia, é também subcategoria de Mercearia."@pt ;
+    rdfs:domain :Category ; rdfs:range :Category .
+
+:hasQuantity a owl:ObjectProperty ;
+    rdfs:label "has quantity"@en, "tem quantidade"@pt ;
+    rdfs:comment "Quantidade do produto (conteúdo da embalagem)."@pt ;
+    rdfs:domain :Product ; rdfs:range :QuantityValue .
+
+:hasUnit a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has unit"@en, "tem unidade"@pt ;
+    rdfs:domain :QuantityValue ; rdfs:range :UnitOfMeasurement .
+
+:hasOrderLine a owl:ObjectProperty ;
+    rdfs:label "has order line"@en, "tem linha"@pt ;
+    rdfs:domain :Order ; rdfs:range :OrderLine ;
+    owl:inverseOf :orderLineOf .
+
+:orderLineOf a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "order line of"@en, "linha de"@pt ;
+    rdfs:domain :OrderLine ; rdfs:range :Order .
+
+:forOffer a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "for offer"@en, "sobre a oferta"@pt ;
+    rdfs:comment "A oferta que uma linha de encomenda compra."@pt ;
+    rdfs:domain :OrderLine ; rdfs:range :Offer .
+
+:ratesSupplier a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "rates supplier"@en, "avalia o fornecedor"@pt ;
+    rdfs:domain :SupplierRating ; rdfs:range :Supplier .
+
+# ----------------------------------------------------------------------------
+# PROPRIEDADES DE DADOS
+# ----------------------------------------------------------------------------
+
+:gtin a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "GTIN"@en, "GTIN/EAN"@pt ;
+    rdfs:comment "Código de barras do produto. Pode faltar (alguns fornecedores não o fornecem), por isso a restrição é no máximo 1 e não exatamente 1."@pt ;
+    rdfs:domain :Product ; rdfs:range xsd:string .
+
+:productName a owl:DatatypeProperty ;
+    rdfs:label "product name"@en, "nome do produto"@pt ;
+    rdfs:domain :Product ; rdfs:range xsd:string .
+
+:brand a owl:DatatypeProperty ;
+    rdfs:label "brand"@en, "marca"@pt ;
+    rdfs:domain :Product ; rdfs:range xsd:string .
+
+:supplierName a owl:DatatypeProperty ;
+    rdfs:label "supplier name"@en, "nome do fornecedor"@pt ;
+    rdfs:domain :Supplier ; rdfs:range xsd:string .
+
+:supplierRef a owl:DatatypeProperty ;
+    rdfs:label "supplier reference"@en, "referência do fornecedor"@pt ;
+    rdfs:comment "Identificador interno da oferta no catálogo do fornecedor (ref_interna no CSV, id no XML)."@pt ;
+    rdfs:domain :Offer ; rdfs:range xsd:string .
+
+:priceExclVat a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "price excluding VAT"@en, "preço sem IVA"@pt ;
+    rdfs:comment "Preço canónico, sem IVA. O fornecedor A publica com IVA e o B sem, por isso o ETL normaliza tudo para esta forma."@pt ;
+    rdfs:domain :Offer ; rdfs:range xsd:decimal .
+
+:vatRate a owl:DatatypeProperty ;
+    rdfs:label "VAT rate"@en, "taxa de IVA"@pt ;
+    rdfs:comment "Taxa de IVA em percentagem."@pt ;
+    rdfs:domain :Offer ; rdfs:range xsd:decimal .
+
+:stockLevel a owl:DatatypeProperty ;
+    rdfs:label "stock level"@en, "stock"@pt ;
+    rdfs:domain :Offer ; rdfs:range xsd:nonNegativeInteger .
+
+:categoryCode a owl:DatatypeProperty ;
+    rdfs:label "category code"@en, "código da categoria"@pt ;
+    rdfs:comment "Código da categoria no sistema de origem (por exemplo DAI-02 no fornecedor B ou o código da Nomenclatura Combinada)."@pt ;
+    rdfs:domain :Category ; rdfs:range xsd:string .
+
+:categoryName a owl:DatatypeProperty ;
+    rdfs:label "category name"@en, "nome da categoria"@pt ;
+    rdfs:domain :Category ; rdfs:range xsd:string .
+
+:numericValue a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "numeric value"@en, "valor numérico"@pt ;
+    rdfs:domain :QuantityValue ; rdfs:range xsd:decimal .
+
+:unitSymbol a owl:DatatypeProperty ;
+    rdfs:label "unit symbol"@en, "símbolo da unidade"@pt ;
+    rdfs:domain :UnitOfMeasurement ; rdfs:range xsd:string .
+
+:conversionFactorToBase a owl:DatatypeProperty ;
+    rdfs:label "conversion factor to base unit"@en, "fator de conversão para a unidade base"@pt ;
+    rdfs:comment "Quantas unidades base (g ou ml) correspondem a uma unidade. Por exemplo, 1000 para o litro."@pt ;
+    rdfs:domain :UnitOfMeasurement ; rdfs:range xsd:decimal .
+
+:orderDate a owl:DatatypeProperty ;
+    rdfs:label "order date"@en, "data da encomenda"@pt ;
+    rdfs:domain :Order ; rdfs:range xsd:dateTime .
+
+:quantityOrdered a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "quantity ordered"@en, "quantidade encomendada"@pt ;
+    rdfs:domain :OrderLine ; rdfs:range xsd:positiveInteger .
+
+:ratingScore a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "rating score"@en, "pontuação"@pt ;
+    rdfs:comment "Pontuação de 1 a 5."@pt ;
+    rdfs:domain :SupplierRating ;
+    rdfs:range [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions ( [ xsd:minInclusive 1 ] [ xsd:maxInclusive 5 ] )
+    ] .

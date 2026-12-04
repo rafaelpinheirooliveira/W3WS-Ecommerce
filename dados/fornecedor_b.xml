@@ -1,0 +1,574 @@
+<?xml version='1.0' encoding='utf-8'?>
+<catalogue supplier="B" currency="EUR">
+  <item id="B-7001" available="true">
+    <gtin>5601244500162</gtin>
+    <title lang="und">Leite de Pastagem Biológico Meio-Gordo</title>
+    <brand>Terra Nostra</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.17</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7002" available="true">
+    <gtin>5607047002254</gtin>
+    <title lang="und">Leite Fresco Meio Gordo sem Lactose</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.10</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7003" available="true">
+    <title lang="und">Leite Magro sem Lactose</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.11</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7004" available="true">
+    <gtin>5604260285310</gtin>
+    <title lang="und">Leite UHT Meio Gordo</title>
+    <brand>PorSi</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.66</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7005" available="true">
+    <gtin>5601883000047</gtin>
+    <title lang="und">Leite UHT Meio Gordo</title>
+    <brand>Nova Açores</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.79</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7006" available="true">
+    <gtin>5601018003400</gtin>
+    <title lang="und">Leite Seleccionado Meio-Gordo</title>
+    <brand>Matinal</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.57</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7007" available="true">
+    <gtin>5603722519123</gtin>
+    <title lang="und">Lait pasteurisé</title>
+    <brand>Milhafre dos Açores</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.06</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7008" available="true">
+    <gtin>5603722520921</gtin>
+    <title lang="und">Leite meio gordo sem lactose</title>
+    <brand>Gresso</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">0.83</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7009" available="true">
+    <gtin>5601883002034</gtin>
+    <title lang="und">Meio-Gordo Sem Lactose Pastagem 0% Lactose</title>
+    <brand>Nova Açores</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.51</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7010" available="true">
+    <gtin>8480000861603</gtin>
+    <title lang="und">Leite Meio-Gordo Sem Lactose</title>
+    <brand>Hacendado</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.74</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7011" available="true">
+    <gtin>5601002114099</gtin>
+    <title lang="und">Leite Meio Gordo dos Açores</title>
+    <brand>Auchan</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">2.81</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7012" available="false">
+    <gtin>20026684</gtin>
+    <title lang="und">Leite Português Meio Gordo</title>
+    <brand>Milbona</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">2.25</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7013" available="true">
+    <gtin>5607047010044</gtin>
+    <title lang="und">Leite UHT Magro</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">2.69</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7014" available="true">
+    <title lang="und">Leite UHT 100% Nacional Sem Lactose Magro</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">2.66</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7015" available="true">
+    <gtin>5603722517471</gtin>
+    <title lang="und">Leite e Amêndoa</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.27</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7016" available="true">
+    <gtin>5601018003608</gtin>
+    <title lang="und">Leite Seleccionado Magro</title>
+    <brand>Matinal</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.49</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7017" available="true">
+    <gtin>8480000805287</gtin>
+    <title lang="und">Leite Meio-Gordo</title>
+    <brand>Hacendado</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.45</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7018" available="true">
+    <gtin>4056489199809</gtin>
+    <title lang="und">Gordo</title>
+    <brand>Lidl</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.58</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7019" available="true">
+    <gtin>5601226041652</gtin>
+    <title lang="und">leite com chocolate</title>
+    <brand>UCAL</brand>
+    <category code="DAI-02" />
+    <size value="250" unit="ML" />
+    <price vat_included="false">2.50</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7020" available="true">
+    <gtin>5601192102203</gtin>
+    <title lang="und">Leite Meio-Gordo</title>
+    <brand>AGROS</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">0.47</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7021" available="true">
+    <gtin>5601226042024</gtin>
+    <title lang="und">Leite com Chocolate Zero Açúcares Adicionados</title>
+    <brand>UCAL</brand>
+    <category code="DAI-02" />
+    <size value="250" unit="ML" />
+    <price vat_included="false">2.39</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7022" available="true">
+    <gtin>5601312502937</gtin>
+    <title lang="und">Leite Meio-Gordo</title>
+    <brand>Continente</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.93</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7023" available="true">
+    <gtin>5603722492129</gtin>
+    <title lang="und">Bem Especial crescimento a partir de 3 anos</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">3.45</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7024" available="true">
+    <gtin>5601312508465</gtin>
+    <title lang="und">Leite Meio-Gordo</title>
+    <brand>Continente</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">0.75</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7025" available="true">
+    <gtin>5607047012659</gtin>
+    <title lang="und">Leite UHT 100% Nacional Meio Gordo sem Lactose</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.58</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7026" available="true">
+    <gtin>5601049152993</gtin>
+    <title lang="und">Leite 50⁺ Meio-Gordo</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">2.69</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7027" available="true">
+    <gtin>5601009230037</gtin>
+    <title lang="und">Leite UHT Magro</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">0.55</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7028" available="true">
+    <gtin>8402001019067</gtin>
+    <title lang="und">Leche en polvo desnatada</title>
+    <brand>MERCADONA</brand>
+    <category code="DAI-02" />
+    <size value="700" unit="G" />
+    <price vat_included="false">3.28</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7029" available="false">
+    <gtin>5601226003469</gtin>
+    <title lang="und">leite com chocolate</title>
+    <brand>UCAL</brand>
+    <category code="DAI-02" />
+    <size value="250" unit="ML" />
+    <price vat_included="false">2.55</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7030" available="true">
+    <gtin>5601312515463</gtin>
+    <title lang="und">Leite proteico</title>
+    <brand>Comtinete</brand>
+    <category code="DAI-02" />
+    <size value="250" unit="ML" />
+    <price vat_included="false">2.10</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7031" available="true">
+    <gtin>5601312510390</gtin>
+    <title lang="und">Leite Meio-Gordo</title>
+    <brand>Continente</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">0.49</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7032" available="true">
+    <gtin>5603722505607</gtin>
+    <title lang="und">Leite Sem Lactose Meio-Gordo</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">0.82</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7033" available="true">
+    <gtin>8480000106780</gtin>
+    <title lang="und">Leche desnatada Proteínas y Calcio</title>
+    <brand>MERCADONA</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.63</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7034" available="true">
+    <title lang="und">Leite com 8 cereais Lanchinho Booom</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">1.29</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7035" available="true">
+    <gtin>5601009993352</gtin>
+    <title lang="und">Leite Fresco Meio Gordo</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.12</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7036" available="true">
+    <gtin>5601009993475</gtin>
+    <title lang="und">Leite Chocolate</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">2.44</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7037" available="true">
+    <gtin>5603722505812</gtin>
+    <title lang="und">Leite Sem Lactose Chocolate</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">2.49</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7038" available="true">
+    <gtin>5603722509544</gtin>
+    <title lang="und">Leite sem Lactose Magro</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.21</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7039" available="true">
+    <gtin>8480000103963</gtin>
+    <title lang="und">Leite Magro</title>
+    <brand>Hacendado</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">2.93</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7040" available="true">
+    <gtin>5603722505829</gtin>
+    <title lang="und">Leite sem Lactose Chocolate x4</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">1.29</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7041" available="true">
+    <gtin>5603722506536</gtin>
+    <title lang="und">Bem Essencial leite com chocolate</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">2.19</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7042" available="true">
+    <gtin>5601009993581</gtin>
+    <title lang="und">Leite Achocolatado</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">0.73</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7043" available="true">
+    <gtin>5603722510939</gtin>
+    <title lang="und">leite com chocolate</title>
+    <brand>Gresso</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">1.53</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7044" available="true">
+    <gtin>5601226041614</gtin>
+    <title lang="und">Ucal</title>
+    <brand>Ucal</brand>
+    <category code="DAI-02" />
+    <size value="250" unit="ML" />
+    <price vat_included="false">1.24</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7045" available="true">
+    <gtin>5603722522093</gtin>
+    <title lang="und">Leite Proteína</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">0.68</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7046" available="true">
+    <gtin>5601009993345</gtin>
+    <title lang="und">Leite Fresco Magro</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.84</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7047" available="true">
+    <gtin>5601049132995</gtin>
+    <title lang="und">Leite Meio-Gordo</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.46</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7048" available="true">
+    <gtin>5607047001653</gtin>
+    <title lang="und">Sem Lactose Meio Gordo</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">3.30</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7049" available="true">
+    <gtin>4056489199816</gtin>
+    <title lang="und">Magro</title>
+    <brand>Lidl</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">0.49</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7050" available="true">
+    <gtin>5603722502361</gtin>
+    <title lang="und">Leite Açoriano</title>
+    <brand>Estrela do Atlântico</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.29</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7051" available="true">
+    <gtin>5603722492068</gtin>
+    <title lang="und">Bem Especial crescimento a partir de 3 anos</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">2.94</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7052" available="true">
+    <gtin>5601009989560</gtin>
+    <title lang="und">Leite UHT Gordo</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.20</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7053" available="true">
+    <gtin>5601049164286</gtin>
+    <title lang="und">Leite Meio-Gordo</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">0.57</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7054" available="true">
+    <gtin>5601883000078</gtin>
+    <title lang="und">Leite dos Açores Meio Gordo</title>
+    <brand>Unileite</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.81</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7055" available="true">
+    <gtin>5603089000029</gtin>
+    <title lang="und">Leite meio gordo</title>
+    <brand>Parmalat</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">0.89</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7056" available="true">
+    <title lang="und">Leite UHT Meio Gordo</title>
+    <brand>Pingo Doce</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.77</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7057" available="true">
+    <title lang="und">Leite Lanchinho Booom Com Verdadeira Polpa de Morango</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">2.59</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7058" available="true">
+    <gtin>5601312510512</gtin>
+    <title lang="und">Leite Meio-Gordo</title>
+    <brand>Continente</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">0.64</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7059" available="true">
+    <gtin>5601049133992</gtin>
+    <title lang="und">Leite Magro mimosa</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">1.55</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7060" available="true">
+    <gtin>5601049141287</gtin>
+    <title lang="und">Leite Chocolate</title>
+    <brand>Mimosa</brand>
+    <category code="DAI-02" />
+    <size value="200" unit="ML" />
+    <price vat_included="false">2.95</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7061" available="true">
+    <gtin>5601192102302</gtin>
+    <title lang="und">Leite Magro</title>
+    <brand>Agros</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">0.74</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7062" available="false">
+    <gtin>5601244500063</gtin>
+    <title lang="und">Leite de Pastagem Meio-Gordo</title>
+    <brand>Terra Nostra</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.77</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7063" available="true">
+    <gtin>5601312508007</gtin>
+    <title lang="und">Leite Meio-Gordo</title>
+    <brand>Continente</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.05</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+  <item id="B-7064" available="true">
+    <gtin>5601180002003</gtin>
+    <title lang="und">Leite Pasteurizado Fresco Magro</title>
+    <brand>Vigor</brand>
+    <category code="DAI-02" />
+    <size value="1000" unit="ML" />
+    <price vat_included="false">3.61</price>
+    <country_of_origin>PT</country_of_origin>
+  </item>
+</catalogue>

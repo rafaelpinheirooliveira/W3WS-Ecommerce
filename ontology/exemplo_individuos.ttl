@@ -1,0 +1,48 @@
+@prefix :     <https://example.org/marketplace#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Indivíduos de teste para experimentar o reasoner. NÃO fazem parte da ontologia:
+# os dados reais entram mais tarde, via ETL (R7). Para usar no Protégé, abrir
+# este ficheiro e juntá-lo à ontologia marketplace.ttl.
+
+<https://example.org/marketplace-exemplos> a owl:Ontology .
+
+# Categorias
+:Mercearia a :Category ; :categoryName "Mercearia" .
+:Laticinios a :Category ; :categoryName "Laticínios" ; :subCategoryOf :Mercearia .
+:Leite a :Category ; :categoryName "Leite" ; :subCategoryOf :Laticinios .
+
+# Unidades
+:Litro a :VolumeUnit ; :unitSymbol "L" ; :conversionFactorToBase 1000 .
+:Mililitro a :VolumeUnit ; :unitSymbol "ML" ; :conversionFactorToBase 1 .
+
+# Um produto (o mesmo nos dois fornecedores)
+:Qtd1000ml a :QuantityValue ; :numericValue 1000 ; :hasUnit :Mililitro .
+:LeiteUhtMeioGordo a :Product ;
+    :gtin "5601234567890" ;
+    :productName "Leite UHT meio-gordo" ;
+    :brand "Mimosa" ;
+    :inCategory :Leite ;
+    :hasQuantity :Qtd1000ml .
+
+# Dois fornecedores, duas ofertas do mesmo produto
+:FornecedorA a :Supplier ; :supplierName "Fornecedor A" .
+:FornecedorB a :Supplier ; :supplierName "Fornecedor B" .
+
+:OfertaA a :Offer ;
+    :forProduct :LeiteUhtMeioGordo ; :offeredBy :FornecedorA ;
+    :supplierRef "A-00001" ; :priceExclVat 0.84 ; :vatRate 6 ; :stockLevel 240 .
+
+:OfertaB a :Offer ;
+    :forProduct :LeiteUhtMeioGordo ; :offeredBy :FornecedorB ;
+    :supplierRef "B-7001" ; :priceExclVat 0.86 ; :vatRate 6 ; :stockLevel 0 .
+
+# O que o reasoner deve inferir:
+#  - OfertaA é AvailableOffer (stock >= 1); OfertaB não.
+#  - LeiteUhtMeioGordo fica também em :Laticinios e :Mercearia (cadeia inCategory + subCategoryOf).
+#  - LeiteUhtMeioGordo tem :hasOffer :OfertaA e :OfertaB (inversa de forProduct).
+#
+# Teste de inconsistência (descomentar no Protégé e correr o reasoner):
+#   :Litro a :MassUnit .    # VolumeUnit e MassUnit são disjuntas

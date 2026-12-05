@@ -1,0 +1,269 @@
+{
+ "q1-produtos-multi-fornecedor": [
+  {
+   "produto": "Leite Fresco Meio Gordo sem Lactose Pingo Doce 1 l",
+   "gtin": "5607047002254",
+   "fornecedores": 2,
+   "precoMinimo": 2.0472,
+   "precoMaximo": 2.1,
+   "diferenca": 0.0528
+  },
+  {
+   "produto": "Leite Magro sem Lactose Pingo Doce 1 l",
+   "gtin": "5607047005835",
+   "fornecedores": 2,
+   "precoMinimo": 0.95,
+   "precoMaximo": 0.9906,
+   "diferenca": 0.0406
+  },
+  {
+   "produto": "Leite UHT Meio Gordo Mimosa 1 l",
+   "gtin": "5601883000047",
+   "fornecedores": 2,
+   "precoMinimo": 0.62,
+   "precoMaximo": 0.65,
+   "diferenca": 0.03
+  },
+  {
+   "produto": "Leite UHT Meio Gordo PorSi 1 l",
+   "gtin": "5604260285310",
+   "fornecedores": 2,
+   "precoMinimo": 0.55,
+   "precoMaximo": 0.58,
+   "diferenca": 0.03
+  },
+  {
+   "produto": "Leite de Pastagem Biológico Meio-Gordo Terra Nostra 1 L",
+   "gtin": "5601244500162",
+   "fornecedores": 2,
+   "precoMinimo": 0.65,
+   "precoMaximo": 0.6604,
+   "diferenca": 0.0104
+  }
+ ],
+ "q2-mais-barata-disponivel": [
+  {
+   "produto": "Iogurte Natural Mimosa 125 g",
+   "fornecedor": "Fornecedor A",
+   "preco": 0.3
+  },
+  {
+   "produto": "Leite Escolar Cheio",
+   "fornecedor": "Fornecedor B",
+   "preco": 0.7
+  },
+  {
+   "produto": "Leite Fresco Meio Gordo sem Lactose Pingo Doce 1 l",
+   "fornecedor": "Fornecedor A",
+   "preco": 2.0472
+  },
+  {
+   "produto": "Leite Magro sem Lactose Pingo Doce 1 l",
+   "fornecedor": "Fornecedor B",
+   "preco": 0.95
+  },
+  {
+   "produto": "Leite UHT Meio Gordo",
+   "fornecedor": "Fornecedor B",
+   "preco": 0.6
+  },
+  {
+   "produto": "Leite UHT Meio Gordo Mimosa 1 l",
+   "fornecedor": "Fornecedor A",
+   "preco": 0.62
+  },
+  {
+   "produto": "Leite UHT Meio Gordo Mimosa 1 l",
+   "fornecedor": "Fornecedor A",
+   "preco": 0.63
+  },
+  {
+   "produto": "Leite UHT Meio Gordo Mimosa 1 l",
+   "fornecedor": "Fornecedor A",
+   "preco": 0.64
+  },
+  {
+   "produto": "Leite UHT Meio Gordo PorSi 1 l",
+   "fornecedor": "Fornecedor B",
+   "preco": 0.55
+  },
+  {
+   "produto": "Leite de Pastagem Biológico Meio-Gordo Terra Nostra 1 L",
+   "fornecedor": "Fornecedor B",
+   "preco": 0.65
+  },
+  {
+   "produto": "Leite sem Lactose \"Especial\"",
+   "fornecedor": "Fornecedor B",
+   "preco": 1.2
+  }
+ ],
+ "q3-resumo-fornecedores": [
+  {
+   "fornecedor": "Fornecedor A",
+   "ofertas": 8,
+   "disponiveis": 7,
+   "produtos": 8,
+   "precoMedio": 0.8085
+  },
+  {
+   "fornecedor": "Fornecedor B",
+   "ofertas": 8,
+   "disponiveis": 8,
+   "produtos": 8,
+   "precoMedio": 0.925
+  }
+ ],
+ "q4-reconciliacao-sem-gtin": [
+  {
+   "fornecedor": "Fornecedor B",
+   "ref": "B-7003",
+   "titulo": "Leite Magro sem Lactose",
+   "produto": "Leite Magro sem Lactose Pingo Doce 1 l",
+   "gtinDoProduto": "5607047005835",
+   "confianca": 1.0
+  }
+ ],
+ "q5-preco-por-unidade-base": [
+  {
+   "produto": "Leite UHT Meio Gordo PorSi 1 l",
+   "fornecedor": "Fornecedor B",
+   "unidade": "l",
+   "precoPorUnidade": 0.55
+  },
+  {
+   "produto": "Leite UHT Meio Gordo PorSi 1 l",
+   "fornecedor": "Fornecedor A",
+   "unidade": "l",
+   "precoPorUnidade": 0.58
+  },
+  {
+   "produto": "Leite UHT Meio Gordo",
+   "fornecedor": "Fornecedor B",
+   "unidade": "l",
+   "precoPorUnidade": 0.6
+  },
+  {
+   "produto": "Leite UHT Meio Gordo Mimosa 1 l",
+   "fornecedor": "Fornecedor A",
+   "unidade": "l",
+   "precoPorUnidade": 0.62
+  },
+  {
+   "produto": "Leite UHT Meio Gordo Mimosa 1 l",
+   "fornecedor": "Fornecedor A",
+   "unidade": "l",
+   "precoPorUnidade": 0.63
+  },
+  {
+   "produto": "Leite UHT Meio Gordo Mimosa 1 l",
+   "fornecedor": "Fornecedor A",
+   "unidade": "l",
+   "precoPorUnidade": 0.64
+  },
+  {
+   "produto": "Leite UHT Meio Gordo Mimosa 1 l",
+   "fornecedor": "Fornecedor B",
+   "unidade": "l",
+   "precoPorUnidade": 0.65
+  },
+  {
+   "produto": "Leite de Pastagem Biológico Meio-Gordo Terra Nostra 1 L",
+   "fornecedor": "Fornecedor B",
+   "unidade": "l",
+   "precoPorUnidade": 0.65
+  },
+  {
+   "produto": "Leite de Pastagem Biológico Meio-Gordo Terra Nostra 1 L",
+   "fornecedor": "Fornecedor A",
+   "unidade": "l",
+   "precoPorUnidade": 0.6604
+  },
+  {
+   "produto": "Leite Escolar Cheio",
+   "fornecedor": "Fornecedor B",
+   "unidade": "l",
+   "precoPorUnidade": 0.7
+  }
+ ],
+ "q6-produtos-por-categoria": [
+  {
+   "categoria": "Laticínios",
+   "produtos": 10
+  },
+  {
+   "categoria": "Mercearia",
+   "produtos": 10
+  },
+  {
+   "categoria": "Leite",
+   "produtos": 9
+  },
+  {
+   "categoria": "DAI-99",
+   "produtos": 1
+  },
+  {
+   "categoria": "Iogurte",
+   "produtos": 1
+  }
+ ],
+ "q7-marcas": [
+  {
+   "marca": "Mimosa",
+   "produtos": 5,
+   "fornecedores": 2,
+   "ofertas": 6
+  },
+  {
+   "marca": "Pingo Doce",
+   "produtos": 2,
+   "fornecedores": 2,
+   "ofertas": 4
+  },
+  {
+   "marca": "Marca X",
+   "produtos": 1,
+   "fornecedores": 1,
+   "ofertas": 1
+  },
+  {
+   "marca": "PorSi",
+   "produtos": 1,
+   "fornecedores": 2,
+   "ofertas": 2
+  },
+  {
+   "marca": "Terra Nostra",
+   "produtos": 1,
+   "fornecedores": 2,
+   "ofertas": 2
+  },
+  {
+   "marca": "Vigor",
+   "produtos": 1,
+   "fornecedores": 1,
+   "ofertas": 1
+  }
+ ],
+ "q8-fornecedor-mais-barato": [
+  {
+   "fornecedor": "Fornecedor A",
+   "produtosMaisBaratos": 2
+  },
+  {
+   "fornecedor": "Fornecedor B",
+   "produtosMaisBaratos": 2
+  }
+ ],
+ "q9-produtos-exclusivos": [
+  {
+   "fornecedor": "Fornecedor A",
+   "produtosExclusivos": 3
+  },
+  {
+   "fornecedor": "Fornecedor B",
+   "produtosExclusivos": 3
+  }
+ ]
+}

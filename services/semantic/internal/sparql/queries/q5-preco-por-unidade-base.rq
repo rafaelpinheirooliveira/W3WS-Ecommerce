@@ -1,0 +1,15 @@
+# title: Preço por quilo ou por litro
+# question: Quais são as 10 ofertas com o preço (sem IVA) mais baixo por quilo ou por litro, comparando embalagens de tamanhos diferentes?
+PREFIX : <https://example.org/marketplace#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?produto ?fornecedor ?unidade (ROUND(?preco * 1000 / (?valor * ?fator) * 10000) / 10000 AS ?precoPorUnidade)
+WHERE {
+  ?o :forProduct ?p ; :offeredBy ?f ; :priceExclVat ?preco .
+  ?p :productName ?produto ; :hasQuantity ?q .
+  ?q :numericValue ?valor ; :hasUnit ?u .
+  ?u :conversionFactorToBase ?fator .
+  ?f :supplierName ?fornecedor .
+  BIND(IF(EXISTS { ?u a :MassUnit }, "kg", "l") AS ?unidade)
+}
+ORDER BY ?precoPorUnidade ?produto ?fornecedor
+LIMIT 10

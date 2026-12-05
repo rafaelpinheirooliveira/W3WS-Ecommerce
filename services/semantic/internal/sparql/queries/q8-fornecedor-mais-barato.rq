@@ -1,0 +1,17 @@
+# title: Que fornecedor é mais barato mais vezes
+# question: Nos produtos com pelo menos duas ofertas disponíveis, quantas vezes cada fornecedor tem o preço mais baixo? (empates contam para todos)
+PREFIX : <https://example.org/marketplace#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?fornecedor (COUNT(?p) AS ?produtosMaisBaratos)
+WHERE {
+  {
+    SELECT ?p (MIN(?pr) AS ?minimo)
+    WHERE { ?o :forProduct ?p ; :priceExclVat ?pr ; :declaredAvailable true . }
+    GROUP BY ?p
+    HAVING (COUNT(?o) > 1)
+  }
+  ?o2 :forProduct ?p ; :priceExclVat ?minimo ; :declaredAvailable true ; :offeredBy ?f .
+  ?f :supplierName ?fornecedor .
+}
+GROUP BY ?fornecedor
+ORDER BY DESC(?produtosMaisBaratos) ?fornecedor

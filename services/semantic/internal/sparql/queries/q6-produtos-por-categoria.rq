@@ -1,0 +1,11 @@
+# title: Produtos por categoria (com hierarquia)
+# question: Quantos produtos há em cada categoria, contando também os das subcategorias (Leite conta para Laticínios e para Mercearia)?
+PREFIX : <https://example.org/marketplace#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?categoria (COUNT(DISTINCT ?p) AS ?produtos)
+WHERE {
+  ?p a :Product ; :inCategory/:subCategoryOf* ?c .
+  ?c :categoryName ?categoria .
+}
+GROUP BY ?categoria
+ORDER BY DESC(?produtos) ?categoria

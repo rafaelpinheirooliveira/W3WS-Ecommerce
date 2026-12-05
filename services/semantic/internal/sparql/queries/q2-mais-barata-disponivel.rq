@@ -1,0 +1,16 @@
+# title: Oferta disponível mais barata de cada produto
+# question: Para cada produto, que fornecedor tem a oferta disponível mais barata e a que preço (sem IVA)?
+PREFIX : <https://example.org/marketplace#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?produto ?fornecedor ?preco
+WHERE {
+  {
+    SELECT ?p (MIN(?pr) AS ?preco)
+    WHERE { ?o :forProduct ?p ; :priceExclVat ?pr ; :declaredAvailable true . }
+    GROUP BY ?p
+  }
+  ?o2 :forProduct ?p ; :priceExclVat ?preco ; :declaredAvailable true ; :offeredBy ?f .
+  ?p :productName ?produto .
+  ?f :supplierName ?fornecedor .
+}
+ORDER BY ?produto ?fornecedor

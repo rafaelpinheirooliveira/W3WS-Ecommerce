@@ -1,0 +1,17 @@
+# title: Produtos exclusivos de um fornecedor
+# question: Quantos produtos só um fornecedor vende (lacunas de cobertura do catálogo)?
+PREFIX : <https://example.org/marketplace#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?fornecedor (COUNT(DISTINCT ?p) AS ?produtosExclusivos)
+WHERE {
+  {
+    SELECT ?p
+    WHERE { ?o :forProduct ?p ; :offeredBy ?f . }
+    GROUP BY ?p
+    HAVING (COUNT(DISTINCT ?f) = 1)
+  }
+  ?o2 :forProduct ?p ; :offeredBy ?f2 .
+  ?f2 :supplierName ?fornecedor .
+}
+GROUP BY ?fornecedor
+ORDER BY ?fornecedor

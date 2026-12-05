@@ -26,23 +26,65 @@ services:
       # só os dois catálogos, em modo leitura: o serviço nunca vê o gabarito.csv
       - ./dados/fornecedor_a.csv:/data/fornecedor_a.csv:ro
       - ./dados/fornecedor_b.xml:/data/fornecedor_b.xml:ro
-    ports:
-      - "${INGESTION_PORT:-8081}:8081"
+    # sem "ports": só o gateway é exposto (entrada única, R1)
     depends_on:
       postgres:
         condition: service_healthy
     restart: unless-stopped
-  
+
+  shop:
+    build: ./services/shop
+    environment:
+      DATABASE_URL: postgres://ingestion:${POSTGRES_PASSWORD:-demo_password}@postgres:5432/ingestion?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    # sem "ports": confia no X-User-Id, por isso só pode ser alcançado pelo gateway
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
   gateway:
     build: ./services/gateway
-    depends_on:
-      ingestion:
-        condition: service_healthy
     environment:
       JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
       INGESTION_URL: http://ingestion:8081
+      SHOP_URL: http://shop:8082
+      SEMANTIC_URL: http://semantic:8083
     ports:
       - "${GATEWAY_PORT:-8080}:8080"
+    depends_on:
+      ingestion:
+        condition: service_healthy
+      shop:
+        condition: service_healthy
+      semantic:
+        condition: service_healthy
+    restart: unless-stopped
+  fuseki:
+    build: ./services/fuseki
+    volumes:
+      - fusekidata:/fuseki/databases
+    # sem "ports": aceita escrita, só o serviço semantic lhe fala
+    restart: unless-stopped
+  
+  semantic:
+    build: ./services/semantic
+    environment:
+      INGESTION_URL: http://ingestion:8081
+      FUSEKI_URL: http://fuseki:3030/ds
+      ONTOLOGY_FILE: /data/marketplace.ttl
+    volumes:
+      - ./ontology/marketplace.ttl:/data/marketplace.ttl:ro
+    # sem "ports": confia no X-User-Role, só o gateway lhe fala
+    depends_on:
+      ingestion:
+        condition: service_healthy
+      fuseki:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   pgdata:
+  fusekidata:

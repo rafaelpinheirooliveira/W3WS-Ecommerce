@@ -1,0 +1,19 @@
+
+# ----------------------------------------------------------------------------
+# ACRESCENTADO NA v0.2: proveniência da reconciliação e disponibilidade declarada
+# ----------------------------------------------------------------------------
+
+:declaredAvailable a owl:DatatypeProperty ;
+    rdfs:label "declared available"@en, "disponível (declarado)"@pt ;
+    rdfs:comment "Se o fornecedor declara a oferta como disponível. O fornecedor B não publica o stock, só este indicador."@pt ;
+    rdfs:domain :Offer ; rdfs:range xsd:boolean .
+
+:matchMethod a owl:DatatypeProperty ;
+    rdfs:label "match method"@en, "método de reconciliação"@pt ;
+    rdfs:comment "Como a oferta foi ligada ao seu produto: gtin (mesmo GTIN), fuzzy (semelhança de marca, quantidade e nome) ou none (sem correspondência, produto próprio)."@pt ;
+    rdfs:domain :Offer ; rdfs:range xsd:string .
+
+:matchConfidence a owl:DatatypeProperty ;
+    rdfs:label "match confidence"@en, "confiança da reconciliação"@pt ;
+    rdfs:comment "Semelhança entre 0 e 1 quando a ligação foi feita por semelhança (método fuzzy)."@pt ;
+    rdfs:domain :Offer ; rdfs:range xsd:decimal .

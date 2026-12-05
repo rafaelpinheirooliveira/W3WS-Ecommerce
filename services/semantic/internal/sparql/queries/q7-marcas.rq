@@ -1,0 +1,12 @@
+# title: Marcas com mais produtos
+# question: Que marcas têm mais produtos, em quantos fornecedores se vendem e quantas ofertas existem?
+PREFIX : <https://example.org/marketplace#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?marca (COUNT(DISTINCT ?p) AS ?produtos) (COUNT(DISTINCT ?f) AS ?fornecedores) (COUNT(?o) AS ?ofertas)
+WHERE {
+  ?p :brand ?marca .
+  ?o :forProduct ?p ; :offeredBy ?f .
+}
+GROUP BY ?marca
+ORDER BY DESC(?produtos) ?marca
+LIMIT 20

@@ -1,0 +1,14 @@
+# title: Resumo do catálogo de cada fornecedor
+# question: Quantas ofertas, quantas disponíveis, quantos produtos distintos e qual o preço médio (sem IVA) de cada fornecedor?
+PREFIX : <https://example.org/marketplace#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?fornecedor (COUNT(?o) AS ?ofertas)
+       (SUM(IF(?disponivel, 1, 0)) AS ?disponiveis)
+       (COUNT(DISTINCT ?p) AS ?produtos)
+       (AVG(?preco) AS ?precoMedio)
+WHERE {
+  ?o a :Offer ; :offeredBy ?f ; :forProduct ?p ; :priceExclVat ?preco ; :declaredAvailable ?disponivel .
+  ?f :supplierName ?fornecedor .
+}
+GROUP BY ?fornecedor
+ORDER BY ?fornecedor

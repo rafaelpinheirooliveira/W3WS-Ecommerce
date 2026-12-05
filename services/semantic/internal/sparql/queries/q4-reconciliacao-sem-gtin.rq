@@ -1,0 +1,12 @@
+# title: Ofertas sem GTIN reconciliadas por semelhança
+# question: Que ofertas não têm GTIN mas foram ligadas a um produto de outro fornecedor, e com que confiança?
+PREFIX : <https://example.org/marketplace#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?fornecedor ?ref ?titulo ?produto ?gtinDoProduto ?confianca
+WHERE {
+  ?o :matchMethod "fuzzy" ; :supplierRef ?ref ; rdfs:label ?titulo ;
+     :matchConfidence ?confianca ; :offeredBy/:supplierName ?fornecedor ; :forProduct ?p .
+  ?p :productName ?produto .
+  OPTIONAL { ?p :gtin ?gtinDoProduto }
+}
+ORDER BY DESC(?confianca) ?ref

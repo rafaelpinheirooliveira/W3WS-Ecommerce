@@ -1,0 +1,15 @@
+# title: Produtos vendidos por mais de um fornecedor
+# question: Que produtos têm oferta em vários fornecedores e qual a diferença de preço (sem IVA) entre a mais barata e a mais cara?
+PREFIX : <https://example.org/marketplace#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?produto ?gtin (COUNT(DISTINCT ?f) AS ?fornecedores)
+       (MIN(?preco) AS ?precoMinimo) (MAX(?preco) AS ?precoMaximo)
+       (MAX(?preco) - MIN(?preco) AS ?diferenca)
+WHERE {
+  ?p a :Product ; :productName ?produto .
+  OPTIONAL { ?p :gtin ?gtin }
+  ?o :forProduct ?p ; :offeredBy ?f ; :priceExclVat ?preco .
+}
+GROUP BY ?p ?produto ?gtin
+HAVING (COUNT(DISTINCT ?f) > 1)
+ORDER BY DESC(?diferenca) ?produto

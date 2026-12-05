@@ -32,11 +32,35 @@ func main() {
 		os.Exit(1)
 	}
 
+	shop, err := url.Parse(env("SHOP_URL", "http://shop:8082"))
+	if err != nil {
+		log.Error("SHOP_URL inválido", "error", err.Error())
+		os.Exit(1)
+	}
+
+	semantic, err := url.Parse(env("SEMANTIC_URL", "http://semantic:8083"))
+	if err != nil {
+		log.Error("SEMANTIC_URL inválido", "error", err.Error())
+		os.Exit(1)
+	}
+
 	// Tabela de rotas: acrescentar aqui os serviços novos (shop, semantic, ...).
 	routes := []server.Route{
 		{Method: http.MethodGet, Path: "/api/v1/offers", Target: ingestion},
 		{Method: http.MethodGet, Path: "/api/v1/offers/:ref", Target: ingestion},
 		{Method: http.MethodGet, Path: "/api/v1/stats", Target: ingestion},
+		// shop: registo e login são públicos (ainda não há token); /me exige JWT.
+		{Method: http.MethodPost, Path: "/api/v1/auth/register", Target: shop, Public: true},
+		{Method: http.MethodPost, Path: "/api/v1/auth/login", Target: shop, Public: true},
+		{Method: http.MethodGet, Path: "/api/v1/me", Target: shop},
+		// semantic: consultas predefinidas para qualquer utilizador autenticado; o reload e o
+		// SPARQL livre são reservados a administradores (o semantic verifica X-User-Role).
+		{Method: http.MethodGet, Path: "/api/v1/semantic/status", Target: semantic},
+		{Method: http.MethodGet, Path: "/api/v1/semantic/queries", Target: semantic},
+		{Method: http.MethodGet, Path: "/api/v1/semantic/queries/:id", Target: semantic},
+		{Method: http.MethodGet, Path: "/api/v1/semantic/reconciliation", Target: semantic},
+		{Method: http.MethodPost, Path: "/api/v1/semantic/reload", Target: semantic},
+		{Method: http.MethodPost, Path: "/api/v1/semantic/sparql", Target: semantic},
 	}
 
 	gin.SetMode(gin.ReleaseMode)

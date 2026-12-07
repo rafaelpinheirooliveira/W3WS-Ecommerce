@@ -102,6 +102,31 @@ services:
       SHOP_URL: http://shop:8082
     restart: unless-stopped
 
+  mf-catalog:
+    build: ./frontend/mf-catalog
+    restart: unless-stopped
+
+  mf-orders:
+    build: ./frontend/mf-orders
+    restart: unless-stopped
+
+  shell:
+    build: ./frontend/shell
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      MF_CATALOG_URL: http://mf-catalog:5174
+      MF_ORDERS_URL: http://mf-orders:5175
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    depends_on:
+      gateway:
+        condition: service_healthy
+      mf-catalog:
+        condition: service_healthy
+      mf-orders:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   pgdata:
   fusekidata:

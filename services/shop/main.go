@@ -18,6 +18,8 @@ import (
 
 	"marketplace/shop/internal/api"
 	"marketplace/shop/internal/auth"
+	"marketplace/shop/internal/catalog"
+	"marketplace/shop/internal/orders"
 	"marketplace/shop/internal/users"
 )
 
@@ -55,6 +57,11 @@ func main() {
 		cancel()
 		fatal("migração", err)
 	}
+	orderStore := orders.NewPGStore(db)
+	if err := orderStore.Migrate(ctx); err != nil { // depois dos utilizadores: referencia shop.users
+		cancel()
+		fatal("migração das encomendas", err)
+	}
 	if err := seedAdmin(ctx, store, log); err != nil {
 		cancel()
 		fatal("criar administrador", err)
@@ -62,7 +69,11 @@ func main() {
 	cancel()
 
 	gin.SetMode(gin.ReleaseMode)
-	router, err := api.New(api.Deps{Users: store, Issuer: issuer, Logger: log})
+	router, err := api.New(api.Deps{
+		Users: store, Issuer: issuer, Logger: log,
+		Orders:  orderStore,
+		Catalog: catalog.NewClient(env("INGESTION_URL", "http://ingestion:8081")),
+	})
 	if err != nil {
 		fatal("router", err)
 	}

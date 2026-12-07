@@ -5,17 +5,18 @@ As consultas estão em `services/semantic/internal/sparql/queries/` e correm por
 Dois tipos de resultados esperados:
 
 - **Dados de teste** (`services/semantic/testdata/offers.json`, 16 ofertas): resultados calculados com outro motor SPARQL (rdflib), usados pelo teste de integração `TestPredefinedQueriesAgainstFuseki`.
-- **Dados reais** (128 ofertas): valores que se podem verificar sem correr nenhuma query, a partir do `gabarito.csv`. Assumem reconciliação perfeita; `dados/avaliar_reconciliacao.py` mede o desvio.
+- **Dados reais** (128 ofertas): valores que se podem verificar sem correr nenhuma query, a partir do `gabarito.csv`. Assumem reconciliação perfeita (confirmada: 50/50 pares, 0 falsas junções; `dados/avaliar_reconciliacao.py`).
 
 ## Valores esperados com os dados reais
 
 | Consulta | Esperado |
 |---|---|
-| q3 | Fornecedor A: 64 ofertas, 64 disponíveis. Fornecedor B: 64 ofertas, 61 disponíveis (o `/stats` do ingestion confirma). |
+| q3 | Fornecedor A: 64 ofertas, 64 disponíveis. Fornecedor B: 64 ofertas, 61 disponíveis. |
 | q1 | 50 produtos (os pares do gabarito) |
 | q9 | 14 produtos exclusivos de cada fornecedor (64 − 50) |
 | q6 | 78 produtos (128 − 50) em Leite, em Laticínios e em Mercearia |
-| q4 | entre 0 e 5 linhas: as ofertas do B sem GTIN que existem também no A |
+| q4 | 4 linhas: as ofertas do B sem GTIN reconciliadas por semelhança |
+| q10 | 128 linhas (uma por oferta); alimenta o catálogo da interface |
 
 ## q1-produtos-multi-fornecedor: Produtos vendidos por mais de um fornecedor
 
@@ -279,3 +280,41 @@ ORDER BY ?fornecedor
 |---|---|
 | Fornecedor A | 3 |
 | Fornecedor B | 3 |
+
+## q10-catalogo-unificado: Catálogo unificado
+
+**Pergunta:** Que ofertas existem para cada produto, com preço, disponibilidade e quantidade? (alimenta o catálogo da interface)
+
+```sparql
+PREFIX : <https://example.org/marketplace#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?produtoId ?produto ?gtin ?marca ?categoria ?quantidade ?unidade ?fornecedor ?ref ?preco ?disponivel
+WHERE {
+  ?o :forProduct ?p ; :offeredBy/:supplierName ?fornecedor ; :supplierRef ?ref ;
+     :priceExclVat ?preco ; :declaredAvailable ?disponivel .
+  ?p :productName ?produto .
+  OPTIONAL { ?p :gtin ?gtin }
+  OPTIONAL { ?p :brand ?marca }
+  OPTIONAL { ?p :inCategory ?c . ?c :categoryName ?categoria }
+  OPTIONAL { ?p :hasQuantity ?q . ?q :numericValue ?quantidade ; :hasUnit/:unitSymbol ?unidade }
+  BIND(STR(?p) AS ?produtoId)
+}
+ORDER BY ?produto ?produtoId ?fornecedor ?ref
+```
+
+**Resultado esperado nos dados de teste** (16 linhas, primeiras 12 mostradas):
+
+| produtoId | produto | gtin | marca | categoria | quantidade | unidade | fornecedor | ref | preco | disponivel |
+|---|---|---|---|---|---|---|---|---|---|---|
+| https://example.org/marketplace/data/product/gtin-5601234000011 | Iogurte Natural Mimosa 125 g | 5601234000011 | Mimosa | Iogurte | 125.0 | g | Fornecedor A | A-00006 | 0.3 | True |
+| https://example.org/marketplace/data/product/ref-b-b-7011 | Leite Escolar Cheio |  | Vigor | Leite | 1000.0 | ml | Fornecedor B | B-7011 | 0.7 | True |
+| https://example.org/marketplace/data/product/gtin-5607047002254 | Leite Fresco Meio Gordo sem Lactose Pingo Doce 1 l | 5607047002254 | Pingo Doce | Leite | 1000.0 | ml | Fornecedor A | A-00002 | 2.0472 | True |
+| https://example.org/marketplace/data/product/gtin-5607047002254 | Leite Fresco Meio Gordo sem Lactose Pingo Doce 1 l | 5607047002254 | Pingo Doce | Leite | 1000.0 | ml | Fornecedor B | B-7002 | 2.1 | True |
+| https://example.org/marketplace/data/product/gtin-5607047005835 | Leite Magro sem Lactose Pingo Doce 1 l | 5607047005835 | Pingo Doce | Leite | 1000.0 | ml | Fornecedor A | A-00003 | 0.9906 | True |
+| https://example.org/marketplace/data/product/gtin-5607047005835 | Leite Magro sem Lactose Pingo Doce 1 l | 5607047005835 | Pingo Doce | Leite | 1000.0 | ml | Fornecedor B | B-7003 | 0.95 | True |
+| https://example.org/marketplace/data/product/ref-b-b-7010 | Leite UHT Meio Gordo |  | Mimosa | Leite | 1000.0 | ml | Fornecedor B | B-7010 | 0.6 | True |
+| https://example.org/marketplace/data/product/gtin-5601883000047 | Leite UHT Meio Gordo Mimosa 1 l | 5601883000047 | Mimosa | Leite | 1000.0 | ml | Fornecedor A | A-00005 | 0.62 | True |
+| https://example.org/marketplace/data/product/gtin-5601883000047 | Leite UHT Meio Gordo Mimosa 1 l | 5601883000047 | Mimosa | Leite | 1000.0 | ml | Fornecedor B | B-7005 | 0.65 | True |
+| https://example.org/marketplace/data/product/gtin-5601883000054 | Leite UHT Meio Gordo Mimosa 1 l | 5601883000054 | Mimosa | Leite | 1000.0 | ml | Fornecedor A | A-00007 | 0.63 | True |
+| https://example.org/marketplace/data/product/gtin-5601883000061 | Leite UHT Meio Gordo Mimosa 1 l | 5601883000061 | Mimosa | Leite | 1000.0 | ml | Fornecedor A | A-00008 | 0.64 | True |
+| https://example.org/marketplace/data/product/gtin-5604260285310 | Leite UHT Meio Gordo PorSi 1 l | 5604260285310 | PorSi | Leite | 1000.0 | ml | Fornecedor A | A-00004 | 0.58 | False |

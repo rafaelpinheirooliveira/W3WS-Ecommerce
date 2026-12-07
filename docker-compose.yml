@@ -39,10 +39,13 @@ services:
       JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      INGESTION_URL: http://ingestion:8081
     # sem "ports": confia no X-User-Id, por isso só pode ser alcançado pelo gateway
     depends_on:
       postgres:
         condition: service_healthy
+      ingestion:
+        condition: service_healthy  
     restart: unless-stopped
 
   gateway:
@@ -52,6 +55,8 @@ services:
       INGESTION_URL: http://ingestion:8081
       SHOP_URL: http://shop:8082
       SEMANTIC_URL: http://semantic:8083
+      REPUTATION_URL: http://reputation:8084
+
     ports:
       - "${GATEWAY_PORT:-8080}:8080"
     depends_on:
@@ -61,6 +66,9 @@ services:
         condition: service_healthy
       semantic:
         condition: service_healthy
+      reputation:
+        condition: service_healthy
+      
     restart: unless-stopped
   fuseki:
     build: ./services/fuseki
@@ -83,6 +91,15 @@ services:
         condition: service_healthy
       fuseki:
         condition: service_healthy
+    restart: unless-stopped
+
+  reputation:
+    build: ./services/reputation
+    environment:
+      RPC_URL: ${SEPOLIA_RPC_URL:-https://ethereum-sepolia-rpc.publicnode.com}
+      CONTRACT_ADDRESS: ${REPUTATION_CONTRACT:-}
+      OPERATOR_PRIVATE_KEY: ${OPERATOR_PRIVATE_KEY:-}
+      SHOP_URL: http://shop:8082
     restart: unless-stopped
 
 volumes:

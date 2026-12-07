@@ -17,6 +17,8 @@ import (
 	"golang.org/x/crypto/bcrypt"
 
 	"marketplace/shop/internal/auth"
+	"marketplace/shop/internal/catalog"
+	"marketplace/shop/internal/orders"
 	"marketplace/shop/internal/users"
 )
 
@@ -28,6 +30,8 @@ const (
 )
 
 type Deps struct {
+	Orders     orders.Repository
+	Catalog    catalog.Source
 	Users      users.Repository
 	Issuer     *auth.Issuer
 	Logger     *slog.Logger
@@ -56,6 +60,10 @@ func New(d Deps) (*gin.Engine, error) {
 	r.POST("/api/v1/auth/register", h.register)
 	r.POST("/api/v1/auth/login", h.login)
 	r.GET("/api/v1/me", h.me)
+	r.POST("/api/v1/orders", h.createOrder)
+	r.GET("/api/v1/orders", h.listOrders)
+	r.GET("/api/v1/orders/:id", h.getOrder)
+	r.POST("/api/v1/orders/:id/deliver", h.deliverOrder)
 	return r, nil
 }
 

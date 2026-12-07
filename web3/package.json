@@ -1,0 +1,18 @@
+{
+  "name": "marketplace-web3",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Contrato SupplierReputation (registo imutável de avaliações de fornecedores)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "wallet": "node scripts/new-wallet.js",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "export-abi": "node scripts/export-abi.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.30.0"
+  }
+}

@@ -44,6 +44,12 @@ func main() {
 		os.Exit(1)
 	}
 
+	reputation, err := url.Parse(env("REPUTATION_URL", "http://reputation:8084"))
+	if err != nil {
+		log.Error("REPUTATION_URL inválido", "error", err.Error())
+		os.Exit(1)
+	}
+
 	// Tabela de rotas: acrescentar aqui os serviços novos (shop, semantic, ...).
 	routes := []server.Route{
 		{Method: http.MethodGet, Path: "/api/v1/offers", Target: ingestion},
@@ -53,6 +59,11 @@ func main() {
 		{Method: http.MethodPost, Path: "/api/v1/auth/register", Target: shop, Public: true},
 		{Method: http.MethodPost, Path: "/api/v1/auth/login", Target: shop, Public: true},
 		{Method: http.MethodGet, Path: "/api/v1/me", Target: shop},
+		// encomendas (shop): sempre com JWT; o shop só mostra a cada utilizador as suas.
+		{Method: http.MethodPost, Path: "/api/v1/orders", Target: shop},
+		{Method: http.MethodGet, Path: "/api/v1/orders", Target: shop},
+		{Method: http.MethodGet, Path: "/api/v1/orders/:id", Target: shop},
+		{Method: http.MethodPost, Path: "/api/v1/orders/:id/deliver", Target: shop},
 		// semantic: consultas predefinidas para qualquer utilizador autenticado; o reload e o
 		// SPARQL livre são reservados a administradores (o semantic verifica X-User-Role).
 		{Method: http.MethodGet, Path: "/api/v1/semantic/status", Target: semantic},
@@ -61,6 +72,13 @@ func main() {
 		{Method: http.MethodGet, Path: "/api/v1/semantic/reconciliation", Target: semantic},
 		{Method: http.MethodPost, Path: "/api/v1/semantic/reload", Target: semantic},
 		{Method: http.MethodPost, Path: "/api/v1/semantic/sparql", Target: semantic},
+		// reputation (Web 3.0): ler é para qualquer utilizador autenticado; avaliar exige login e
+		// o serviço usa o X-User-Id que o gateway acabou de validar.
+		{Method: http.MethodGet, Path: "/api/v1/reputation/status", Target: reputation},
+		{Method: http.MethodGet, Path: "/api/v1/reputation/suppliers/:supplier", Target: reputation},
+		{Method: http.MethodGet, Path: "/api/v1/reputation/suppliers/:supplier/ratings", Target: reputation},
+		{Method: http.MethodGet, Path: "/api/v1/reputation/transactions/:hash", Target: reputation},
+		{Method: http.MethodPost, Path: "/api/v1/reputation/ratings", Target: reputation},
 	}
 
 	gin.SetMode(gin.ReleaseMode)

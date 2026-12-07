@@ -1,0 +1,16 @@
+# title: Catálogo unificado
+# question: Que ofertas existem para cada produto, com preço, disponibilidade e quantidade? (alimenta o catálogo da interface)
+PREFIX : <https://example.org/marketplace#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?produtoId ?produto ?gtin ?marca ?categoria ?quantidade ?unidade ?fornecedor ?ref ?preco ?disponivel
+WHERE {
+  ?o :forProduct ?p ; :offeredBy/:supplierName ?fornecedor ; :supplierRef ?ref ;
+     :priceExclVat ?preco ; :declaredAvailable ?disponivel .
+  ?p :productName ?produto .
+  OPTIONAL { ?p :gtin ?gtin }
+  OPTIONAL { ?p :brand ?marca }
+  OPTIONAL { ?p :inCategory ?c . ?c :categoryName ?categoria }
+  OPTIONAL { ?p :hasQuantity ?q . ?q :numericValue ?quantidade ; :hasUnit/:unitSymbol ?unidade }
+  BIND(STR(?p) AS ?produtoId)
+}
+ORDER BY ?produto ?produtoId ?fornecedor ?ref
